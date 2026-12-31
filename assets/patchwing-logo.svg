@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="127.969" height="123.75" viewBox="0 0 127.969 123.75" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Folded swift">
+<path id="swift-silhouette" d="M4.21875 0L63.2812 25.3125L77.3438 45L98.4375 19.6875L111.094 21.0938L127.969 29.5312L108.281 33.75L85.7812 67.5L60.4688 84.375L29.5312 123.75L37.9688 92.8125L0 112.5L40.7812 67.5L21.0938 47.8125L4.21875 0Z" fill="#FF535D"/>
+<g id="raised-wing">
+<path id="sunlit-plane" d="M4.21875 0L63.2812 25.3125L77.3438 45L40.7812 67.5L4.21875 0Z" fill="#FFCA62"/>
+<path id="turned-plane" d="M4.21875 0L40.7812 67.5L21.0938 47.8125L4.21875 0Z" fill="#FF873D"/>
+</g>
+<path id="throat-fold" d="M98.4375 19.6875L111.094 21.0938L127.969 29.5312L108.281 33.75L85.7812 67.5L98.4375 19.6875Z" fill="#FF873D"/>
+<path id="tail-shadow" d="M0 112.5L40.7812 67.5L77.3438 45L37.9688 92.8125L0 112.5Z" fill="#C12960"/>
+</g>
+</svg>
