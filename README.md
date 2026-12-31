@@ -1,6 +1,6 @@
 # Patchwing
 
-An unofficial, community-built visual system updater GUI for Arch-based Linux distributions and CachyOS. Patchwing turns interactive terminal update and maintenance workflows (such as `cachy-update` / `arch-update`) into a calm, guided, newcomer-friendly desktop experience — while keeping full transparency with a collapsible terminal drawer and in-app `PKGBUILD` viewer.
+An unofficial, community-built visual system updater GUI for Arch-based Linux distributions, primarily CachyOS . Patchwing turns interactive terminal update and maintenance workflows (such as `cachy-update` / `arch-update`) into a calm, guided, newcomer-friendly desktop experience — while keeping full transparency with a collapsible terminal drawer and in-app `PKGBUILD` viewer.
 
 > **Trademark Notice:** Patchwing is an independent open-source project and is **not** affiliated with, endorsed by, sponsored by, or an official product of CachyOS. "CachyOS" and the CachyOS logo are trademarks of the CachyOS project.
 
@@ -52,7 +52,6 @@ cmake --build build
 ## Acknowledgements & Credits
 - **[Antiz96/arch-update](https://github.com/Antiz96/arch-update)** & **[CachyOS/cachy-update](https://github.com/CachyOS/cachy-update)** (`GPL-3.0-or-later`) — inspired Patchwing's guided update stages, `arch-update.conf` compatibility, `last_update_run` state convention, kernel reboot check, and `checkservices` ignore list.
 - **[CachyOS/packageinstaller](https://github.com/CachyOS/packageinstaller)** (`GPL-3.0-or-later`) — visual layout and UX inspiration so Patchwing feels cohesive on CachyOS desktops.
-- Patchwing's name and origami swift logo (`assets/patchwing-logo.svg`) are original works for this project.
 - Note: Monochrome UI icons in `assets/icons/` were exported from the project's Figma design mockup (if any third-party icon set such as Lucide/Feather is used in releases, keep its attribution/license in `THIRD_PARTY_NOTICES.md`).
 
 ## Support
