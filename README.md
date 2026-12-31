@@ -1,61 +1,161 @@
 # Patchwing
 
-An unofficial, community-built visual system updater GUI for Arch-based Linux distributions, primarily CachyOS . Patchwing turns interactive terminal update and maintenance workflows (such as `cachy-update` / `arch-update`) into a calm, guided, newcomer-friendly desktop experience — while keeping full transparency with a collapsible terminal drawer and in-app `PKGBUILD` viewer.
+**A modern, guided system updater for Arch-based Linux distributions.**
 
-> **Trademark Notice:** Patchwing is an independent open-source project and is **not** affiliated with, endorsed by, sponsored by, or an official product of CachyOS. "CachyOS" and the CachyOS logo are trademarks of the CachyOS project.
+Patchwing turns terminal update and maintenance workflows into a calm desktop experience. It provides clear package information, guided upgrades, maintenance tools, and transparent terminal output while remaining easy to understand for newer Linux users.
 
-## Features (v0.1.0)
-- **Native C++20 + Qt 6 / QML** desktop application with custom `SvgIconProvider` vector rendering (crisp anti-aliased icons across Wayland, X11, and any GPU).
-- **Follows your OS / KDE Plasma theme dynamically** via `KF6::ColorScheme` (with automatic `QPalette` fallback on non-KDE desktops), plus an optional `Follow system` / `Dark` / `Light` override persisted via `QSettings`.
-- **Update & health discovery:**
-  - Official repository updates via `checkupdates`, enriched read-only via `libalpm` (descriptions, repos, download sizes).
-  - AUR updates via `paru` / `yay` (with optional `--devel` toggle).
-  - Flatpak updates via `flatpak remote-ls --updates`.
-  - Arch Linux RSS news feed with unread tracking and expandable in-app reader.
-  - Orphan packages (`pacman -Qtdq` + `libalpm` sizes), package cache savings (`paccache -d`), kernel reboot check (`/usr/lib/modules/<kernel>/vmlinuz`), `.pacnew`/`.pacsave` scan (`pacdiff -o`), and on-demand elevated `checkservices` scan with `systemctl` description fallbacks and category icons.
-- **Guided interactive upgrade engine (`PtyRunner`):**
-  - POSIX PTY (`openpty` + `fork`/`execvp`, no shell-string interpolation), `QLockFile` concurrency guard, and `/var/lib/pacman/db.lck` check.
-  - Live progress parsing, ANSI/CRLF normalization (collapses blank redraw lines), dynamic-height collapsible monospace `Technical details` drawer with `Copy log`.
-  - Interactive prompt handling for masked password entry (never logged), `[Y/n]` / `[y/N]` confirmations, generic replies, and multi-package AUR `PKGBUILD` + `git show` diff review inside `PkgbuildModal`.
-  - Uses `--sudoloop` with `sudo`/`sudo-rs` (single password prompt across long AUR builds) or `--sudo pkexec` when `pkexec` is selected (native Polkit/biometric dialogs), and combines both `paccache` passes into one elevated invocation.
-  - Updates `~/.local/state/arch-update/last_update_run` on successful upgrades.
-- **Maintenance & configuration:**
-  - Selective orphan removal (`Select all` / `Deselect all` + `pacman -Rns`), unused Flatpak check/clean, `paccache` cleanup.
-  - `.pacnew` / `.pacsave` diff launcher (`DiffProg` in detected terminal) and confirmed removal.
-  - On-demand `checkservices` scan, selective service restarts (`Select all` / `Deselect all`), `NetworkManager.service` unchecked by default, and two-step confirmed reboot.
-  - Editable Settings UI matching `arch-update.conf` with atomic `QSaveFile` saves and one-time `.patchwing.bak` backup.
+> **Disclaimer:** Patchwing is an independent, unofficial project. It is not affiliated with, endorsed by, sponsored by, or an official product of CachyOS or any other distribution.
+
+## Table of Contents
+
+- [Features](#features)
+- [Requirements](#requirements)
+- [Building from Source](#building-from-source)
+- [Running Patchwing](#running-patchwing)
+- [Configuration](#configuration)
+- [Project Structure](#project-structure)
+- [Roadmap](#roadmap)
+- [Acknowledgements](#acknowledgements)
+- [Contributing](#contributing)
+- [License](#license)
+
+## Features
+
+### Updates
+
+- Check official repository updates through `checkupdates`.
+- Check AUR updates with `paru` or `yay`, with optional development package updates.
+- Check Flatpak updates.
+- Review Arch Linux news from the Arch Linux RSS feed.
+- Review package descriptions, repositories, and download sizes.
+- Run interactive upgrades through a POSIX pseudo-terminal with live output.
+- Review AUR `PKGBUILD` files and diffs before installing packages.
+- Monitor long-running upgrades with a collapsible technical details drawer.
+
+### System Health
+
+- Find orphaned packages and unused Flatpak runtimes.
+- Check package cache cleanup opportunities.
+- Detect whether a reboot is recommended after a kernel update.
+- Find `.pacnew` and `.pacsave` configuration files.
+- Inspect and restart services that may need attention.
+
+### Maintenance
+
+- Remove selected orphaned packages.
+- Clean package and Flatpak caches.
+- Compare or remove `.pacnew` and `.pacsave` files.
+- Selectively restart detected services.
+- Review elevated-command output before continuing.
+
+### Desktop Experience
+
+- Native C++20 and Qt 6 / QML interface.
+- Automatic KDE Plasma and system-theme integration.
+- Optional **Follow system**, **Dark**, and **Light** themes.
+- Crisp vector icons through a custom SVG icon provider.
+- Interactive prompts for password entry, confirmations, and generic responses.
+- Package-manager command history with copyable terminal logs.
+- Atomic settings saves and a backup for existing configuration files.
 
 ## Requirements
 
-### Build dependencies (Arch / CachyOS)
+### Supported environment
+
+Patchwing is primarily developed for **CachyOS** and other Arch-based Linux distributions using Qt 6 and a compatible desktop environment.
+
+### Build dependencies
+
+On Arch Linux or CachyOS:
+
 ```bash
 sudo pacman -S --needed cmake ninja gcc pkgconf qt6-base qt6-declarative qt6-svg kcolorscheme kconfig pacman
 ```
 
-### Runtime tools
-- `pacman-contrib` (`checkupdates`, `paccache`, `pacdiff`)
-- Optional: `paru` or `yay` (AUR), `flatpak`, `checkservices` (service restart detection), `polkit` (`pkexec` / native auth dialog), `git` (for `PKGBUILD` change diffs), and a terminal emulator (`konsole`, `alacritty`, etc.) for `.pacnew` diffs.
+The `KF6` packages are optional. If they are unavailable, Patchwing falls back to the standard Qt system palette.
 
-## Build & Run
+### Runtime dependencies
+
+The following tools enable the related features:
+
+| Tool / package | Purpose |
+| --- | --- |
+| `pacman-contrib` | `checkupdates`, `paccache`, and `pacdiff` |
+| `paru` or `yay` | AUR package discovery and upgrades |
+| `flatpak` | Flatpak update and cleanup features |
+| `checkservices` | Detection of services that need restarting |
+| `polkit` and `pkexec` | Native graphical elevation dialogs |
+| `git` | AUR `PKGBUILD` change diffs |
+| Terminal emulator | Opening `.pacnew` and `.pacsave` diff files |
+
+## Building from Source
 
 ```bash
+git clone https://github.com/TheOnlySusPie/Patchwing.git
+cd Patchwing
+
 cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build build
+```
+
+## Running Patchwing
+
+Run the local build:
+
+```bash
 ./build/patchwing
 ```
 
-## Roadmap (Post-v0.1.0)
-- Polkit policy file (`org.patchwing.updater.policy`) with `auth_admin_keep` for one single native/biometric prompt across all elevated operations.
-- Snapper pre-update Btrfs snapshot status & reminder card.
-- `.desktop` entry, installed app icon, system tray / timer integration, and an Arch/CachyOS `PKGBUILD`.
+For package operations, Patchwing uses `sudo` or `sudo-rs` by default and `pkexec` when selected. Some operations require elevated permissions and will prompt for authentication.
 
-## Acknowledgements & Credits
-- **[Antiz96/arch-update](https://github.com/Antiz96/arch-update)** & **[CachyOS/cachy-update](https://github.com/CachyOS/cachy-update)** (`GPL-3.0-or-later`) — inspired Patchwing's guided update stages, `arch-update.conf` compatibility, `last_update_run` state convention, kernel reboot check, and `checkservices` ignore list.
-- **[CachyOS/packageinstaller](https://github.com/CachyOS/packageinstaller)** (`GPL-3.0-or-later`) — visual layout and UX inspiration so Patchwing feels cohesive on CachyOS desktops.
-- Note: Monochrome UI icons in `assets/icons/` were exported from the project's Figma design mockup (if any third-party icon set such as Lucide/Feather is used in releases, keep its attribution/license in `THIRD_PARTY_NOTICES.md`).
+Patchwing prevents concurrent runs with a lock file and checks for an active Pacman database lock before starting package operations.
 
-## Support
-Patchwing is free and open-source software. If you'd like to support future development, a voluntary donation link (e.g., GitHub Sponsors / Ko-fi / Liberapay) can be added here later — donations are completely optional and never unlock gated features.
+## Configuration
+
+Patchwing uses the existing `arch-update.conf` format where possible and saves settings through the in-app Settings page.
+
+- Patchwing settings are stored using `QSettings`.
+- Existing `arch-update.conf` configuration is supported for shared settings.
+- Before replacing an existing configuration file, Patchwing creates a `.patchwing.bak` backup.
+
+## Project Structure
+
+```text
+assets/          SVG assets and application icons
+qml/             Qt Quick / QML interface and page components
+src/             C++ services, process handling, configuration, and theme logic
+CMakeLists.txt   Build and QML module configuration
+```
+
+## Roadmap
+
+Planned improvements include:
+
+- A Polkit policy for fewer repeated authentication prompts.
+- Pre-update Snapper / Btrfs snapshot status and reminders.
+- Desktop entry and installed application icon.
+- System tray and scheduled update integration.
+- Arch Linux and CachyOS `PKGBUILD` packaging.
+
+## Acknowledgements
+
+Patchwing was inspired by the workflows and conventions of:
+
+- [Antiz96/arch-update](https://github.com/Antiz96/arch-update) — guided updates, configuration compatibility, update state, kernel checks, and service handling.
+- [CachyOS/cachy-update](https://github.com/CachyOS/cachy-update) — guided terminal update behavior and CachyOS workflow integration.
+- [CachyOS/packageinstaller](https://github.com/CachyOS/packageinstaller) — desktop visual and interaction inspiration.
+
+Where third-party icons or assets are used, their licenses and attribution should be retained in `THIRD_PARTY_NOTICES.md`.
+
+## Contributing
+
+Bug reports and feature suggestions are welcome through GitHub Issues. When contributing code:
+
+1. Keep changes focused and describe the behavior being updated.
+2. Follow the existing C++20, Qt 6, QML, and CMake conventions.
+3. Test both update discovery and maintenance behavior when relevant.
+4. Document new runtime dependencies or configuration options.
 
 ## License
-Licensed under the **GNU General Public License v3.0 or later** (`GPL-3.0-or-later`). See [LICENSE](LICENSE).
+
+Patchwing is licensed under the **GNU General Public License v3.0 or later** (`GPL-3.0-or-later`). See [LICENSE](LICENSE).
