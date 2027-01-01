@@ -1,6 +1,12 @@
-# Patchwing
+<p align="center">
+  <img src="assets/patchwing-logo.svg" alt="Patchwing logo" width="96" />
+</p>
 
-**A modern, guided system updater for Arch-based Linux distributions.**
+<h1 align="center">Patchwing</h1>
+
+<p align="center">
+  <strong>A modern, guided system updater for Arch-based Linux distributions.</strong>
+</p>
 
 Patchwing turns terminal update and maintenance workflows into a calm desktop experience. It provides clear package information, guided upgrades, maintenance tools, and transparent terminal output while remaining easy to understand for newer Linux users.
 
