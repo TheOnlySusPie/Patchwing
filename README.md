@@ -2,7 +2,7 @@
 
 **A modern, guided system updater for Arch-based Linux distributions.**
 
-Patchwing turns terminal update and maintenance workflows into a calm desktop experience. It provides clear package information, guided upgrades, maintenance tools, and transparent terminal output while remaining easy to understand for newer Linux users.
+Patchwing brings terminal-based update and maintenance workflows into a calm, desktop-focused experience. It presents package information clearly, guides upgrades, provides system maintenance tools, and exposes terminal output in a way that is accessible to newer Linux users.
 
 > **Disclaimer:** Patchwing is an independent, unofficial project. It is not affiliated with, endorsed by, sponsored by, or an official product of CachyOS or any other distribution.
 
@@ -10,10 +10,10 @@ Patchwing turns terminal update and maintenance workflows into a calm desktop ex
 
 - [Features](#features)
 - [Requirements](#requirements)
-- [Download & Install](#download--install)
-- [Building from Source](#building-from-source)
-- [Building an AppImage](#building-an-appimage)
-- [Running Patchwing](#running-patchwing)
+- [Download and Install](#download-and-install)
+- [Build from Source](#build-from-source)
+- [Build an AppImage](#build-an-appimage)
+- [Run Patchwing](#run-patchwing)
 - [Configuration](#configuration)
 - [Project Structure](#project-structure)
 - [Roadmap](#roadmap)
@@ -25,50 +25,50 @@ Patchwing turns terminal update and maintenance workflows into a calm desktop ex
 
 ### Updates
 
-- Check official repository updates through `checkupdates`.
-- Check AUR updates with `paru` or `yay`, with optional development package updates.
-- Check Flatpak updates.
-- Review Arch Linux news from the Arch Linux RSS feed.
-- Review package descriptions, repositories, sizes, dependencies, and upstream release notes (GitHub Releases, GitLab Releases, or Arch packaging history).
-- Run interactive upgrades through a POSIX pseudo-terminal with live output.
+- Check official repository updates with `checkupdates`.
+- Check AUR updates with `paru` or `yay`, including optional development package updates.
+- Check for Flatpak updates.
+- Review current Arch Linux news through the official RSS feed.
+- Inspect package descriptions, repositories, sizes, dependencies, and upstream release notes from GitHub Releases, GitLab Releases, or Arch packaging history.
+- Run interactive upgrades in a POSIX pseudo-terminal with live output.
 - Review AUR `PKGBUILD` files and diffs before installing packages.
-- Monitor long-running upgrades with a collapsible technical details drawer.
+- Monitor long-running upgrades through a collapsible technical details panel.
 
 ### System Health
 
-- Find orphaned packages and unused Flatpak runtimes.
-- Check package cache cleanup opportunities.
-- Detect whether a reboot is recommended after a kernel update.
-- Find `.pacnew` and `.pacsave` configuration files.
-- Inspect and restart services that may need attention.
+- Identify orphaned packages and unused Flatpak runtimes.
+- Find opportunities to clean the package cache.
+- Detect when a reboot is recommended after a kernel update.
+- Locate `.pacnew` and `.pacsave` configuration files.
+- Inspect and restart services that may require attention.
 
 ### Maintenance
 
 - Remove selected orphaned packages.
 - Clean package and Flatpak caches.
 - Compare or remove `.pacnew` and `.pacsave` files.
-- Selectively restart detected services.
-- Review elevated-command output before continuing.
+- Restart selected detected services.
+- Review elevated command output before continuing.
 
 ### Desktop Experience
 
 - Native C++20 and Qt 6 / QML interface.
-- Automatic KDE Plasma and system-theme integration.
-- Optional **Follow system**, **Dark**, and **Light** themes.
-- Crisp vector icons through a custom SVG icon provider.
-- Dynamic system tray icon with update/attention badges, desktop notifications, close-to-tray, and scheduled background update checks.
-- Slim themed scrollbars positioned cleanly outside card borders.
+- Automatic integration with KDE Plasma and the system theme.
+- Optional **Follow System**, **Dark**, and **Light** themes.
+- Crisp vector icons supplied through a custom SVG icon provider.
+- A dynamic system tray icon with update and attention badges, desktop notifications, close-to-tray support, and scheduled background update checks.
+- Slim, themed scrollbars positioned cleanly outside card borders.
 - Interactive prompts for password entry, confirmations, and generic responses.
 - Package-manager command history with copyable terminal logs.
-- Atomic settings saves and a backup for existing configuration files.
+- Atomic settings saves and automatic backups for existing configuration files.
 
 ## Requirements
 
-### Supported environment
+### Supported Environment
 
-Patchwing is primarily developed for **CachyOS** and other Arch-based Linux distributions using Qt 6 and a compatible desktop environment.
+Patchwing is primarily developed for **CachyOS** and other Arch-based Linux distributions running Qt 6 and a compatible desktop environment.
 
-### Build dependencies
+### Build Dependencies
 
 On Arch Linux or CachyOS:
 
@@ -78,48 +78,48 @@ sudo pacman -S --needed cmake ninja gcc pkgconf qt6-base qt6-declarative qt6-svg
 
 The `KF6` packages are optional. If they are unavailable, Patchwing falls back to the standard Qt system palette.
 
-### Runtime dependencies
+### Runtime Dependencies
 
-The following tools enable the related features:
+The following tools enable the corresponding features:
 
-| Tool / package | Purpose |
+| Package or tool | Purpose |
 | --- | --- |
-| `pacman-contrib` | `checkupdates`, `paccache`, and `pacdiff` |
-| `paru` or `yay` | AUR package discovery and upgrades |
-| `flatpak` | Flatpak update and cleanup features |
-| `archlinux-contrib` | `checkservices` detection of services that need restarting |
-| `polkit` and `pkexec` | Native graphical elevation dialogs |
-| `git` | AUR `PKGBUILD` change diffs |
-| Terminal emulator | Opening `.pacnew` and `.pacsave` diff files |
+| `pacman-contrib` | Provides `checkupdates`, `paccache`, and `pacdiff` |
+| `paru` or `yay` | Discovers and upgrades AUR packages |
+| `flatpak` | Supports Flatpak updates and cleanup |
+| `archlinux-contrib` | Enables `checkservices` detection for services that require restarting |
+| `polkit` and `pkexec` | Provide native graphical privilege elevation |
+| `git` | Displays AUR `PKGBUILD` changes |
+| Terminal emulator | Opens `.pacnew` and `.pacsave` files for comparison |
 
-## Download & Install
+## Download and Install
 
-> **Availability:** Prebuilt Patchwing releases are currently available **only as an `x86_64` AppImage**. You can also [build from source](#building-from-source). Arch Linux / CachyOS AUR packaging is planned once new AUR account registrations reopen.
+> **Availability:** Prebuilt Patchwing releases are currently available only as `x86_64` AppImages. You can also [build from source](#build-from-source). Arch Linux / CachyOS AUR packaging is planned once new AUR account registrations reopen.
 
-### 1. Download the latest release
+### 1. Download the Latest Release
 
-1. Go to the [Patchwing Releases](https://github.com/TheOnlySusPie/Patchwing/releases) page.
-2. Under the latest release, download **`Patchwing-0.1.1-x86_64.AppImage`** (or the newest version listed).
+1. Open the [Patchwing releases page](https://github.com/TheOnlySusPie/Patchwing/releases).
+2. Under the latest release, download `Patchwing-0.1.1-x86_64.AppImage` or the newest version listed.
 3. *(Optional)* Verify the checksum shown in the release notes:
 
 ```bash
 sha256sum Patchwing-0.1.1-x86_64.AppImage
 ```
 
-### 2. Option A — Run as a standalone executable
+### 2. Run as a Standalone Executable
 
-Make the file executable and launch it directly (no installation required):
+Make the file executable and launch it directly. No installation is required:
 
 ```bash
 chmod +x Patchwing-0.1.1-x86_64.AppImage
 ./Patchwing-0.1.1-x86_64.AppImage
 ```
 
-### 3. Option B — Add Patchwing as a desktop app
+### 3. Add Patchwing to the Desktop
 
-To launch Patchwing from your application menu and ensure desktop environments (such as KDE Plasma Wayland) resolve its taskbar and notification icon properly:
+To launch Patchwing from the application menu and allow desktop environments such as KDE Plasma on Wayland to resolve its taskbar and notification icon correctly:
 
-1. Move the AppImage to a permanent folder and make it executable:
+1. Move the AppImage to a permanent location and make it executable:
 
 ```bash
 mkdir -p ~/Applications
@@ -127,14 +127,16 @@ mv Patchwing-0.1.1-x86_64.AppImage ~/Applications/Patchwing.AppImage
 chmod +x ~/Applications/Patchwing.AppImage
 ```
 
-2. Install the application icon (if you have the repo cloned, copy `packaging/org.patchwing.updater.png`; otherwise download it from the repository):
+2. Install the application icon. If the repository is cloned locally, copy the packaged icon:
 
 ```bash
 mkdir -p ~/.local/share/icons/hicolor/256x256/apps
 cp /path/to/Patchwing/packaging/org.patchwing.updater.png ~/.local/share/icons/hicolor/256x256/apps/org.patchwing.updater.png
 ```
 
-3. Create `~/.local/share/applications/org.patchwing.updater.desktop` (replace `<your-username>` with your actual username):
+Otherwise, download the icon from the repository and place it at the same location.
+
+3. Create `~/.local/share/applications/org.patchwing.updater.desktop`, replacing `<your-username>` with your actual username:
 
 ```ini
 [Desktop Entry]
@@ -151,15 +153,15 @@ StartupNotify=true
 StartupWMClass=patchwing
 ```
 
-4. Refresh your desktop menu database:
+4. Refresh the desktop application menu database:
 
 ```bash
 update-desktop-database ~/.local/share/applications
 ```
 
-> **Tip:** You can also use a GUI AppImage manager such as **Gear Lever** to integrate and update AppImages automatically. When updating manually later, just replace `~/Applications/Patchwing.AppImage` with the new AppImage file.
+> **Tip:** A GUI AppImage manager such as **Gear Lever** can integrate AppImages and help manage updates. To update Patchwing manually, replace `~/Applications/Patchwing.AppImage` with the new AppImage file.
 
-## Building from Source
+## Build from Source
 
 ```bash
 git clone https://github.com/TheOnlySusPie/Patchwing.git
@@ -169,9 +171,9 @@ cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build build
 ```
 
-## Building an AppImage
+## Build an AppImage
 
-Requires `patchelf` (`sudo pacman -S --needed patchelf`) plus `linuxdeploy` and `linuxdeploy-plugin-qt` in `PATH`:
+An AppImage build requires `patchelf` (`sudo pacman -S --needed patchelf`) as well as `linuxdeploy` and `linuxdeploy-plugin-qt` available in `PATH`:
 
 ```bash
 mkdir -p ~/.local/bin
@@ -184,10 +186,10 @@ chmod +x ~/.local/bin/linuxdeploy ~/.local/bin/linuxdeploy-plugin-qt
 
 Output: `dist/Patchwing-0.1.1-x86_64.AppImage`.
 
-- Inside an AppImage, `packaging/AppRun` preserves the host environment and `HostEnv` restores it for external CLI tools (`pacman`, `paru`, `yay`, `flatpak`, `pkexec`, `git`, `systemctl`, terminals) so they do not load bundled AppImage libraries.
-- `libalpm.so` is bundled by default (`BUNDLE_ALPM=1`). On rolling-release systems, rebuild after a major `pacman`/`libalpm` soname bump (or build with `BUNDLE_ALPM=0`).
+- Inside the AppImage, `packaging/AppRun` preserves the host environment. Its `HostEnv` handling restores the environment for external CLI tools, including `pacman`, `paru`, `yay`, `flatpak`, `pkexec`, `git`, `systemctl`, and terminal applications, preventing bundled AppImage libraries from being loaded by them.
+- `libalpm.so` is bundled by default (`BUNDLE_ALPM=1`). On rolling-release systems, rebuild Patchwing after a major `pacman`/`libalpm` soname change, or build with `BUNDLE_ALPM=0`.
 
-## Running Patchwing
+## Run Patchwing
 
 Run the local build:
 
@@ -195,7 +197,7 @@ Run the local build:
 ./build/patchwing
 ```
 
-Or run the downloaded AppImage (see [Download & Install](#download--install) to add it to your application menu):
+Or run the downloaded AppImage. See [Download and Install](#download-and-install) to add it to the application menu:
 
 ```bash
 chmod +x Patchwing-0.1.1-x86_64.AppImage
@@ -204,7 +206,7 @@ chmod +x Patchwing-0.1.1-x86_64.AppImage
 
 For package operations, Patchwing uses `sudo` or `sudo-rs` by default and `pkexec` when selected. Some operations require elevated permissions and will prompt for authentication.
 
-Patchwing prevents concurrent runs with a lock file and checks for an active Pacman database lock before starting package operations.
+Patchwing prevents concurrent runs by using a lock file and checks for an active Pacman database lock before starting package operations.
 
 ## Configuration
 
@@ -220,7 +222,7 @@ Patchwing uses the existing `arch-update.conf` format where possible and saves s
 assets/          SVG assets and application icons
 packaging/       Desktop entry, AppStream metadata, PNG icon, AppRun, and AppImage build script
 qml/             Qt Quick / QML interface and page components
-src/             C++ services, process handling, configuration, host env sanitizer, and theme logic
+src/             C++ services, process handling, configuration, host environment handling, and theme logic
 CMakeLists.txt   Build, install, and QML module configuration
 ```
 
@@ -228,9 +230,9 @@ CMakeLists.txt   Build, install, and QML module configuration
 
 Planned improvements include:
 
-- A Polkit policy for fewer repeated authentication prompts.
+- A Polkit policy to reduce repeated authentication prompts.
 - Pre-update Snapper / Btrfs snapshot status and reminders.
-- Arch Linux and CachyOS `PKGBUILD` packaging.
+- Arch Linux and CachyOS `PKGBUILD` packages.
 
 ## Acknowledgements
 
@@ -240,15 +242,15 @@ Patchwing was inspired by the workflows and conventions of:
 - [CachyOS/cachy-update](https://github.com/CachyOS/cachy-update) — guided terminal update behavior and CachyOS workflow integration.
 - [CachyOS/packageinstaller](https://github.com/CachyOS/packageinstaller) — desktop visual and interaction inspiration.
 
-Where third-party icons or assets are used, their licenses and attribution should be retained in `THIRD_PARTY_NOTICES.md`.
+When third-party icons or assets are used, their licenses and attribution should be retained in `THIRD_PARTY_NOTICES.md`.
 
 ## Contributing
 
 Bug reports and feature suggestions are welcome through GitHub Issues. When contributing code:
 
-1. Keep changes focused and describe the behavior being updated.
+1. Keep changes focused and clearly describe the behavior being updated.
 2. Follow the existing C++20, Qt 6, QML, and CMake conventions.
-3. Test both update discovery and maintenance behavior when relevant.
+3. Test update discovery and maintenance behavior where applicable.
 4. Document new runtime dependencies or configuration options.
 
 ## License
