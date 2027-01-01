@@ -10,6 +10,7 @@ Patchwing turns terminal update and maintenance workflows into a calm desktop ex
 
 - [Features](#features)
 - [Requirements](#requirements)
+- [Download & Install](#download--install)
 - [Building from Source](#building-from-source)
 - [Building an AppImage](#building-an-appimage)
 - [Running Patchwing](#running-patchwing)
@@ -91,6 +92,73 @@ The following tools enable the related features:
 | `git` | AUR `PKGBUILD` change diffs |
 | Terminal emulator | Opening `.pacnew` and `.pacsave` diff files |
 
+## Download & Install
+
+> **Availability:** Prebuilt Patchwing releases are currently available **only as an `x86_64` AppImage**. You can also [build from source](#building-from-source). Arch Linux / CachyOS AUR packaging is planned once new AUR account registrations reopen.
+
+### 1. Download the latest release
+
+1. Go to the [Patchwing Releases](https://github.com/TheOnlySusPie/Patchwing/releases) page.
+2. Under the latest release, download **`Patchwing-0.1.1-x86_64.AppImage`** (or the newest version listed).
+3. *(Optional)* Verify the checksum shown in the release notes:
+
+```bash
+sha256sum Patchwing-0.1.1-x86_64.AppImage
+```
+
+### 2. Option A — Run as a standalone executable
+
+Make the file executable and launch it directly (no installation required):
+
+```bash
+chmod +x Patchwing-0.1.1-x86_64.AppImage
+./Patchwing-0.1.1-x86_64.AppImage
+```
+
+### 3. Option B — Add Patchwing as a desktop app
+
+To launch Patchwing from your application menu and ensure desktop environments (such as KDE Plasma Wayland) resolve its taskbar and notification icon properly:
+
+1. Move the AppImage to a permanent folder and make it executable:
+
+```bash
+mkdir -p ~/Applications
+mv Patchwing-0.1.1-x86_64.AppImage ~/Applications/Patchwing.AppImage
+chmod +x ~/Applications/Patchwing.AppImage
+```
+
+2. Install the application icon (if you have the repo cloned, copy `packaging/org.patchwing.updater.png`; otherwise download it from the repository):
+
+```bash
+mkdir -p ~/.local/share/icons/hicolor/256x256/apps
+cp /path/to/Patchwing/packaging/org.patchwing.updater.png ~/.local/share/icons/hicolor/256x256/apps/org.patchwing.updater.png
+```
+
+3. Create `~/.local/share/applications/org.patchwing.updater.desktop` (replace `<your-username>` with your actual username):
+
+```ini
+[Desktop Entry]
+Type=Application
+Name=Patchwing
+GenericName=System Updater
+Comment=Guided visual system updater for Arch-based Linux and CachyOS
+Exec=/home/<your-username>/Applications/Patchwing.AppImage
+Icon=org.patchwing.updater
+Terminal=false
+Categories=System;PackageManager;
+Keywords=update;upgrade;pacman;aur;flatpak;cachyos;arch;system;
+StartupNotify=true
+StartupWMClass=patchwing
+```
+
+4. Refresh your desktop menu database:
+
+```bash
+update-desktop-database ~/.local/share/applications
+```
+
+> **Tip:** You can also use a GUI AppImage manager such as **Gear Lever** to integrate and update AppImages automatically. When updating manually later, just replace `~/Applications/Patchwing.AppImage` with the new AppImage file.
+
 ## Building from Source
 
 ```bash
@@ -127,7 +195,7 @@ Run the local build:
 ./build/patchwing
 ```
 
-Or run the AppImage:
+Or run the downloaded AppImage (see [Download & Install](#download--install) to add it to your application menu):
 
 ```bash
 chmod +x Patchwing-0.1.1-x86_64.AppImage
