@@ -94,7 +94,7 @@ The following tools enable the corresponding features:
 
 ## Download and Install
 
-> **Availability:** Prebuilt Patchwing releases are currently available only as `x86_64` AppImages. You can also [build from source](#build-from-source). Arch Linux / CachyOS AUR packaging is planned once new AUR account registrations reopen.
+> **Availability:** Prebuilt Patchwing releases are currently available only as `x86_64` AppImages. You can also [build from source](#build-from-source). Arch Linux / CachyOS AUR packaging is planned.
 
 ### 1. Download the Latest Release
 
