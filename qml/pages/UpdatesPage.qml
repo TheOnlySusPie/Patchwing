@@ -115,14 +115,20 @@ ColumnLayout {
         id: listView
         Layout.fillWidth: true
         Layout.fillHeight: true
+        Layout.rightMargin: -18
         clip: true
         spacing: 10
         model: packageService
 
-        ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
+        ScrollBar.vertical: SlimScrollBar {
+            parent: listView
+            x: listView.width - width
+            y: 0
+            height: listView.height
+        }
 
         delegate: PackageRow {
-            width: listView.width
+            width: Math.max(0, listView.width - 18)
             name: model.name
             description: model.description
             oldVersion: model.oldVersion
@@ -133,10 +139,18 @@ ColumnLayout {
             downloadSizeText: model.downloadSizeText
             important: model.important
             showVersions: !configManager.noVersion
+            onClicked: {
+                packageDetailService.openPackage(
+                    model.name, model.source, model.repoName,
+                    model.oldVersion, model.newVersion,
+                    model.description, model.appId,
+                    model.important, model.iconName, model.iconTone
+                )
+            }
         }
 
         footer: Item {
-            width: listView.width
+            width: Math.max(0, listView.width - 18)
             height: 36
 
             Text {

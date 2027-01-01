@@ -57,17 +57,23 @@ ColumnLayout {
         id: newsList
         Layout.fillWidth: true
         Layout.fillHeight: true
+        Layout.rightMargin: -18
         clip: true
         spacing: 12
         model: newsService
 
-        ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
+        ScrollBar.vertical: SlimScrollBar {
+            parent: newsList
+            x: newsList.width - width
+            y: 0
+            height: newsList.height
+        }
 
         delegate: Rectangle {
             id: card
             property bool expanded: false
 
-            width: newsList.width
+            width: Math.max(0, newsList.width - 18)
             implicitHeight: col.implicitHeight + 32
             radius: Theme.cardRadius
             color: cardHover.containsMouse ? Theme.bgSurfaceRaised : Theme.bgSurface

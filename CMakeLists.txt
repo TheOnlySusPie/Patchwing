@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.22)
 
 project(Patchwing
-    VERSION 0.1.0
+    VERSION 0.1.1
     DESCRIPTION "Community-built visual system updater GUI for Arch/CachyOS"
     LANGUAGES CXX
 )
@@ -16,6 +16,7 @@ set(CMAKE_AUTORCC ON)
 find_package(Qt6 6.5 REQUIRED COMPONENTS
     Core
     Gui
+    Widgets
     Qml
     Quick
     QuickControls2
@@ -37,12 +38,16 @@ endif()
 
 qt_add_executable(patchwing
     src/main.cpp
+    src/HostEnv.h
+    src/HostEnv.cpp
     src/ThemeBridge.h
     src/ThemeBridge.cpp
     src/ConfigManager.h
     src/ConfigManager.cpp
     src/PackageService.h
     src/PackageService.cpp
+    src/PackageDetailService.h
+    src/PackageDetailService.cpp
     src/NewsService.h
     src/NewsService.cpp
     src/MaintenanceService.h
@@ -51,6 +56,8 @@ qt_add_executable(patchwing
     src/PtyRunner.cpp
     src/SvgIconProvider.h
     src/SvgIconProvider.cpp
+    src/SystemTrayController.h
+    src/SystemTrayController.cpp
 )
 
 set_source_files_properties(qml/Theme.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
@@ -77,6 +84,8 @@ qt_add_qml_module(patchwing
         qml/components/StepProgress.qml
         qml/components/TerminalDrawer.qml
         qml/components/PkgbuildModal.qml
+        qml/components/PackageDetailModal.qml
+        qml/components/SlimScrollBar.qml
         qml/pages/OverviewPage.qml
         qml/pages/UpdatesPage.qml
         qml/pages/UpdatingPage.qml
@@ -88,6 +97,7 @@ qt_add_qml_module(patchwing
     RESOURCES
         assets/patchwing-logo.svg
         assets/signal-contours.svg
+        packaging/org.patchwing.updater.png
         assets/icons/activity.svg
         assets/icons/archive.svg
         assets/icons/box.svg
@@ -124,6 +134,7 @@ target_compile_options(patchwing PRIVATE
 target_link_libraries(patchwing PRIVATE
     Qt6::Core
     Qt6::Gui
+    Qt6::Widgets
     Qt6::Qml
     Qt6::Quick
     Qt6::QuickControls2
@@ -147,4 +158,17 @@ include(GNUInstallDirs)
 install(TARGETS patchwing
     BUNDLE DESTINATION .
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+)
+install(FILES packaging/org.patchwing.updater.desktop
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/applications
+)
+install(FILES packaging/org.patchwing.updater.appdata.xml
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/metainfo
+)
+install(FILES assets/patchwing-logo.svg
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps
+    RENAME org.patchwing.updater.svg
+)
+install(FILES packaging/org.patchwing.updater.png
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/256x256/apps
 )

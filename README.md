@@ -11,6 +11,7 @@ Patchwing turns terminal update and maintenance workflows into a calm desktop ex
 - [Features](#features)
 - [Requirements](#requirements)
 - [Building from Source](#building-from-source)
+- [Building an AppImage](#building-an-appimage)
 - [Running Patchwing](#running-patchwing)
 - [Configuration](#configuration)
 - [Project Structure](#project-structure)
@@ -27,7 +28,7 @@ Patchwing turns terminal update and maintenance workflows into a calm desktop ex
 - Check AUR updates with `paru` or `yay`, with optional development package updates.
 - Check Flatpak updates.
 - Review Arch Linux news from the Arch Linux RSS feed.
-- Review package descriptions, repositories, and download sizes.
+- Review package descriptions, repositories, sizes, dependencies, and upstream release notes (GitHub Releases, GitLab Releases, or Arch packaging history).
 - Run interactive upgrades through a POSIX pseudo-terminal with live output.
 - Review AUR `PKGBUILD` files and diffs before installing packages.
 - Monitor long-running upgrades with a collapsible technical details drawer.
@@ -54,6 +55,8 @@ Patchwing turns terminal update and maintenance workflows into a calm desktop ex
 - Automatic KDE Plasma and system-theme integration.
 - Optional **Follow system**, **Dark**, and **Light** themes.
 - Crisp vector icons through a custom SVG icon provider.
+- Dynamic system tray icon with update/attention badges, desktop notifications, close-to-tray, and scheduled background update checks.
+- Slim themed scrollbars positioned cleanly outside card borders.
 - Interactive prompts for password entry, confirmations, and generic responses.
 - Package-manager command history with copyable terminal logs.
 - Atomic settings saves and a backup for existing configuration files.
@@ -83,7 +86,7 @@ The following tools enable the related features:
 | `pacman-contrib` | `checkupdates`, `paccache`, and `pacdiff` |
 | `paru` or `yay` | AUR package discovery and upgrades |
 | `flatpak` | Flatpak update and cleanup features |
-| `checkservices` | Detection of services that need restarting |
+| `archlinux-contrib` | `checkservices` detection of services that need restarting |
 | `polkit` and `pkexec` | Native graphical elevation dialogs |
 | `git` | AUR `PKGBUILD` change diffs |
 | Terminal emulator | Opening `.pacnew` and `.pacsave` diff files |
@@ -98,12 +101,37 @@ cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build build
 ```
 
+## Building an AppImage
+
+Requires `patchelf` (`sudo pacman -S --needed patchelf`) plus `linuxdeploy` and `linuxdeploy-plugin-qt` in `PATH`:
+
+```bash
+mkdir -p ~/.local/bin
+curl -fL -o ~/.local/bin/linuxdeploy https://github.com/linuxdeploy/linuxdeploy/releases/download/continuous/linuxdeploy-x86_64.AppImage
+curl -fL -o ~/.local/bin/linuxdeploy-plugin-qt https://github.com/linuxdeploy/linuxdeploy-plugin-qt/releases/download/continuous/linuxdeploy-plugin-qt-x86_64.AppImage
+chmod +x ~/.local/bin/linuxdeploy ~/.local/bin/linuxdeploy-plugin-qt
+
+./packaging/build-appimage.sh
+```
+
+Output: `dist/Patchwing-0.1.1-x86_64.AppImage`.
+
+- Inside an AppImage, `packaging/AppRun` preserves the host environment and `HostEnv` restores it for external CLI tools (`pacman`, `paru`, `yay`, `flatpak`, `pkexec`, `git`, `systemctl`, terminals) so they do not load bundled AppImage libraries.
+- `libalpm.so` is bundled by default (`BUNDLE_ALPM=1`). On rolling-release systems, rebuild after a major `pacman`/`libalpm` soname bump (or build with `BUNDLE_ALPM=0`).
+
 ## Running Patchwing
 
 Run the local build:
 
 ```bash
 ./build/patchwing
+```
+
+Or run the AppImage:
+
+```bash
+chmod +x Patchwing-0.1.1-x86_64.AppImage
+./Patchwing-0.1.1-x86_64.AppImage
 ```
 
 For package operations, Patchwing uses `sudo` or `sudo-rs` by default and `pkexec` when selected. Some operations require elevated permissions and will prompt for authentication.
@@ -122,9 +150,10 @@ Patchwing uses the existing `arch-update.conf` format where possible and saves s
 
 ```text
 assets/          SVG assets and application icons
+packaging/       Desktop entry, AppStream metadata, PNG icon, AppRun, and AppImage build script
 qml/             Qt Quick / QML interface and page components
-src/             C++ services, process handling, configuration, and theme logic
-CMakeLists.txt   Build and QML module configuration
+src/             C++ services, process handling, configuration, host env sanitizer, and theme logic
+CMakeLists.txt   Build, install, and QML module configuration
 ```
 
 ## Roadmap
@@ -133,8 +162,6 @@ Planned improvements include:
 
 - A Polkit policy for fewer repeated authentication prompts.
 - Pre-update Snapper / Btrfs snapshot status and reminders.
-- Desktop entry and installed application icon.
-- System tray and scheduled update integration.
 - Arch Linux and CachyOS `PKGBUILD` packaging.
 
 ## Acknowledgements

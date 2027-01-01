@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Patchwing
+GenericName=System Updater
+Comment=Guided visual system updater for Arch-based Linux and CachyOS
+Exec=patchwing
+Icon=org.patchwing.updater
+Terminal=false
+Categories=System;PackageManager;
+Keywords=update;upgrade;pacman;aur;flatpak;cachyos;arch;system;
+StartupNotify=true
+StartupWMClass=patchwing

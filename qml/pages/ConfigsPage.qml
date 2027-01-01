@@ -59,14 +59,20 @@ ColumnLayout {
         visible: maintenanceService.configFileCount > 0
         Layout.fillWidth: true
         Layout.fillHeight: true
+        Layout.rightMargin: -18
         clip: true
         spacing: 12
         model: maintenanceService.configFiles
 
-        ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
+        ScrollBar.vertical: SlimScrollBar {
+            parent: list
+            x: list.width - width
+            y: 0
+            height: list.height
+        }
 
         delegate: Rectangle {
-            width: list.width
+            width: Math.max(0, list.width - 18)
             implicitHeight: col.implicitHeight + 32
             radius: Theme.cardRadius
             color: Theme.bgSurface

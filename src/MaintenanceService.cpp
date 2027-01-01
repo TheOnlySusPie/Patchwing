@@ -2,6 +2,7 @@
 #include "MaintenanceService.h"
 
 #include "ConfigManager.h"
+#include "HostEnv.h"
 #include "PackageService.h"
 
 #include <QDesktopServices>
@@ -309,6 +310,7 @@ void MaintenanceService::checkOrphans()
         finishCheck();
     });
 
+    HostEnv::applyToProcess(*proc);
     proc->start(pacman, {QStringLiteral("-Qtdq")});
 }
 
@@ -357,6 +359,7 @@ void MaintenanceService::checkCache()
         finishCheck();
     });
 
+    HostEnv::applyToProcess(*proc);
     proc->start(paccache, {QStringLiteral("-d"), QStringLiteral("-k"), QString::number(keep)});
 }
 
@@ -398,6 +401,7 @@ void MaintenanceService::checkPacnewFiles()
         finishCheck();
     });
 
+    HostEnv::applyToProcess(*proc);
     proc->start(pacdiff, {QStringLiteral("-o")});
 }
 
@@ -458,6 +462,7 @@ void MaintenanceService::scanServicesWithElevation()
             const QString systemctl = QStandardPaths::findExecutable(QStringLiteral("systemctl"));
             if (!systemctl.isEmpty() && !units.isEmpty()) {
                 QProcess descProc;
+                HostEnv::applyToProcess(descProc);
                 QStringList descArgs = {QStringLiteral("show"), QStringLiteral("-p"), QStringLiteral("Id,Description")};
                 descArgs << units;
                 descProc.start(systemctl, descArgs);
@@ -503,6 +508,7 @@ void MaintenanceService::scanServicesWithElevation()
         emit stateChanged();
     });
 
+    HostEnv::applyToProcess(*proc);
     proc->start(pkexec, args);
 }
 
@@ -546,7 +552,7 @@ void MaintenanceService::openConfigDiff(const QString &basePath, const QString &
     }
     termArgs << basePath << fullPath;
 
-    QProcess::startDetached(term, termArgs);
+    HostEnv::startDetachedClean(term, termArgs);
 }
 
 void MaintenanceService::openConfigFolder()
@@ -558,7 +564,7 @@ void MaintenanceService::requestReboot()
 {
     const QString systemctl = QStandardPaths::findExecutable(QStringLiteral("systemctl"));
     if (!systemctl.isEmpty()) {
-        QProcess::startDetached(systemctl, {QStringLiteral("reboot")});
+        HostEnv::startDetachedClean(systemctl, {QStringLiteral("reboot")});
     }
 }
 

@@ -2,6 +2,7 @@
 #include "PackageService.h"
 
 #include "ConfigManager.h"
+#include "HostEnv.h"
 
 #include <QDir>
 #include <QRegularExpression>
@@ -103,6 +104,7 @@ QVariant PackageService::data(const QModelIndex &index, int role) const
     case NewVersionRole:       return pkg.newVersion;
     case SourceRole:           return pkg.source;
     case RepoNameRole:         return pkg.repoName;
+    case AppIdRole:            return pkg.appId;
     case IconNameRole:         return pkg.iconName;
     case IconToneRole:         return pkg.iconTone;
     case DownloadSizeRole:     return pkg.downloadSize;
@@ -121,6 +123,7 @@ QHash<int, QByteArray> PackageService::roleNames() const
         {NewVersionRole, "newVersion"},
         {SourceRole, "source"},
         {RepoNameRole, "repoName"},
+        {AppIdRole, "appId"},
         {IconNameRole, "iconName"},
         {IconToneRole, "iconTone"},
         {DownloadSizeRole, "downloadSize"},
@@ -426,6 +429,7 @@ void PackageService::startOfficialCheck()
         }
     });
 
+    HostEnv::applyToProcess(*proc);
     proc->start(checkupdates, {});
 }
 
@@ -471,6 +475,7 @@ void PackageService::startAurCheck()
     if (m_includeAurDevel) {
         args << QStringLiteral("--devel");
     }
+    HostEnv::applyToProcess(*proc);
     proc->start(helper, args);
 }
 
@@ -497,13 +502,14 @@ void PackageService::startFlatpakCheck()
                 const QStringList cols = line.split(QLatin1Char('\t'));
                 if (cols.isEmpty() || cols.first().trimmed().isEmpty()) continue;
                 PackageUpdate pkg;
+                pkg.appId = cols.at(0).trimmed();
                 pkg.name = cols.size() > 1 && !cols.at(1).trimmed().isEmpty()
                     ? cols.at(1).trimmed()
-                    : cols.at(0).trimmed();
+                    : pkg.appId;
                 pkg.newVersion = cols.size() > 2 ? cols.at(2).trimmed() : QString();
                 pkg.repoName = cols.size() > 3 ? cols.at(3).trimmed() : QStringLiteral("flathub");
                 pkg.source = QStringLiteral("Flatpak");
-                pkg.description = QStringLiteral("Flatpak application (%1)").arg(cols.at(0).trimmed());
+                pkg.description = QStringLiteral("Flatpak application (%1)").arg(pkg.appId);
                 m_pendingBatch.append(pkg);
             }
         }
@@ -513,6 +519,7 @@ void PackageService::startFlatpakCheck()
         }
     });
 
+    HostEnv::applyToProcess(*proc);
     proc->start(flatpak, {QStringLiteral("remote-ls"), QStringLiteral("--updates"),
                           QStringLiteral("--columns=application,name,version,branch")});
 }
@@ -590,6 +597,8 @@ QVariantMap PackageService::toCardMap(const PackageUpdate &pkg) const
         {QStringLiteral("oldVersion"), pkg.oldVersion},
         {QStringLiteral("newVersion"), pkg.newVersion},
         {QStringLiteral("source"), pkg.source},
+        {QStringLiteral("repoName"), pkg.repoName},
+        {QStringLiteral("appId"), pkg.appId},
         {QStringLiteral("iconName"), pkg.iconName},
         {QStringLiteral("iconTone"), pkg.iconTone},
         {QStringLiteral("important"), pkg.important},

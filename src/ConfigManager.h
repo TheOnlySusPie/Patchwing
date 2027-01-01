@@ -44,6 +44,9 @@ class ConfigManager : public QObject
     // Patchwing UI preferences persisted via QSettings
     Q_PROPERTY(bool alwaysShowTerminal READ alwaysShowTerminal WRITE setAlwaysShowTerminal NOTIFY uiPrefChanged)
     Q_PROPERTY(bool showConfigsPage READ showConfigsPage WRITE setShowConfigsPage NOTIFY uiPrefChanged)
+    Q_PROPERTY(bool trayEnabled READ trayEnabled WRITE setTrayEnabled NOTIFY uiPrefChanged)
+    Q_PROPERTY(bool closeToTray READ closeToTray WRITE setCloseToTray NOTIFY uiPrefChanged)
+    Q_PROPERTY(int trayCheckIntervalMinutes READ trayCheckIntervalMinutes WRITE setTrayCheckIntervalMinutes NOTIFY uiPrefChanged)
     Q_PROPERTY(QString savedAppearanceMode READ savedAppearanceMode WRITE setSavedAppearanceMode NOTIFY uiPrefChanged)
 
 public:
@@ -112,6 +115,12 @@ public:
     void setAlwaysShowTerminal(bool value);
     bool showConfigsPage() const { return m_showConfigsPage; }
     void setShowConfigsPage(bool value);
+    bool trayEnabled() const { return m_trayEnabled; }
+    void setTrayEnabled(bool value);
+    bool closeToTray() const { return m_closeToTray; }
+    void setCloseToTray(bool value);
+    int trayCheckIntervalMinutes() const { return m_trayCheckIntervalMinutes; }
+    void setTrayCheckIntervalMinutes(int minutes);
     QString savedAppearanceMode() const { return m_savedAppearanceMode; }
     void setSavedAppearanceMode(const QString &mode);
 
@@ -161,5 +170,8 @@ private:
 
     bool m_alwaysShowTerminal = false;
     bool m_showConfigsPage = true;
+    bool m_trayEnabled = true;
+    bool m_closeToTray = true;
+    int m_trayCheckIntervalMinutes = 60;
     QString m_savedAppearanceMode = QStringLiteral("system");
 };

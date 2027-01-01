@@ -19,6 +19,7 @@ struct PackageUpdate {
     QString newVersion;
     QString source;      // "CachyOS", "Arch", "AUR", "Flatpak"
     QString repoName;
+    QString appId;       // Flatpak application ID (e.g. moe.sable.next.electron.Nightly)
     QString iconName;    // "cpu", "gear", "gpu", "globe", "terminal", "box", "package"
     QString iconTone;    // "teal", "info", "positive", "warning", "cyan", "accent"
     qint64 downloadSize = 0;
@@ -55,6 +56,7 @@ public:
         NewVersionRole,
         SourceRole,
         RepoNameRole,
+        AppIdRole,
         IconNameRole,
         IconToneRole,
         DownloadSizeRole,

@@ -4,21 +4,32 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import Patchwing
 
-ScrollView {
+Item {
     id: root
 
     signal navigate(int pageIndex)
 
-    contentWidth: availableWidth
-    clip: true
-    ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
+    ScrollView {
+        id: scrollView
+        anchors.fill: parent
+        anchors.rightMargin: -18
+        rightPadding: 18
+        contentWidth: availableWidth
+        clip: true
+        ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
+        ScrollBar.vertical: SlimScrollBar {
+            parent: scrollView
+            x: scrollView.width - width
+            y: scrollView.topPadding
+            height: scrollView.availableHeight
+        }
 
-    readonly property bool isCompact: availableWidth < 740
-    readonly property int gridCols: isCompact ? 2 : 3
+        readonly property bool isCompact: availableWidth < 740
+        readonly property int gridCols: isCompact ? 2 : 3
 
-    ColumnLayout {
-        width: root.availableWidth
-        spacing: Theme.sectionGap
+        ColumnLayout {
+            width: scrollView.availableWidth
+            spacing: Theme.sectionGap
 
         HeroBanner {
             mode: {
@@ -110,12 +121,12 @@ ScrollView {
 
             GridLayout {
                 Layout.fillWidth: true
-                columns: root.gridCols
+                columns: scrollView.gridCols
                 columnSpacing: Theme.gridGap
                 rowSpacing: Theme.gridGap
 
                 Repeater {
-                    model: packageService.topImportantCards.slice(0, root.gridCols)
+                    model: packageService.topImportantCards.slice(0, scrollView.gridCols)
 
                     PackageCard {
                         Layout.fillWidth: true
@@ -126,8 +137,13 @@ ScrollView {
                         iconTone: modelData.iconTone
                         important: modelData.important
                         onClicked: {
-                            packageService.sourceFilter = "Important"
-                            root.navigate(1)
+                            packageDetailService.openPackage(
+                                modelData.name, modelData.source, modelData.repoName || "",
+                                modelData.oldVersion || "", modelData.newVersion || "",
+                                modelData.description || "", modelData.appId || "",
+                                modelData.important || false, modelData.iconName || "package",
+                                modelData.iconTone || "info"
+                            )
                         }
                     }
                 }
@@ -165,12 +181,12 @@ ScrollView {
 
             GridLayout {
                 Layout.fillWidth: true
-                columns: root.gridCols
+                columns: scrollView.gridCols
                 columnSpacing: Theme.gridGap
                 rowSpacing: Theme.gridGap
 
                 Repeater {
-                    model: packageService.topPendingCards.slice(0, root.gridCols)
+                    model: packageService.topPendingCards.slice(0, scrollView.gridCols)
 
                     PackageCard {
                         Layout.fillWidth: true
@@ -181,8 +197,13 @@ ScrollView {
                         iconTone: modelData.iconTone
                         important: modelData.important
                         onClicked: {
-                            packageService.sourceFilter = "All"
-                            root.navigate(1)
+                            packageDetailService.openPackage(
+                                modelData.name, modelData.source, modelData.repoName || "",
+                                modelData.oldVersion || "", modelData.newVersion || "",
+                                modelData.description || "", modelData.appId || "",
+                                modelData.important || false, modelData.iconName || "package",
+                                modelData.iconTone || "info"
+                            )
                         }
                     }
                 }
@@ -213,7 +234,7 @@ ScrollView {
 
             GridLayout {
                 Layout.fillWidth: true
-                columns: root.gridCols
+                columns: scrollView.gridCols
                 columnSpacing: Theme.gridGap
                 rowSpacing: Theme.gridGap
 
@@ -252,5 +273,6 @@ ScrollView {
 
         // Bottom breathing room
         Item { height: 8 }
+    }
     }
 }

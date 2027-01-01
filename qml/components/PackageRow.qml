@@ -17,6 +17,8 @@ Rectangle {
     property bool important: false
     property bool showVersions: true
 
+    signal clicked()
+
     Layout.fillWidth: true
     implicitHeight: 68
     radius: Theme.cardRadius
@@ -118,5 +120,7 @@ Rectangle {
         id: mouse
         anchors.fill: parent
         hoverEnabled: true
+        cursorShape: Qt.PointingHandCursor
+        onClicked: root.clicked()
     }
 }

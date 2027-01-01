@@ -1,0 +1,22 @@
+#!/bin/sh
+set -eu
+
+HERE="$(dirname "$(readlink -f "$0")")"
+
+# Preserve the user's real host environment so Patchwing can sanitize child
+# processes (pacman, paru, yay, flatpak, pkexec, git, systemctl, terminals)
+# and prevent them from loading bundled AppImage libraries.
+export PATCHWING_ORIG_LD_LIBRARY_PATH="${LD_LIBRARY_PATH-}"
+export PATCHWING_ORIG_LD_PRELOAD="${LD_PRELOAD-}"
+export PATCHWING_ORIG_QT_PLUGIN_PATH="${QT_PLUGIN_PATH-}"
+export PATCHWING_ORIG_QT_QPA_PLATFORM_PLUGIN_PATH="${QT_QPA_PLATFORM_PLUGIN_PATH-}"
+export PATCHWING_ORIG_QML2_IMPORT_PATH="${QML2_IMPORT_PATH-}"
+export PATCHWING_ORIG_QML_IMPORT_PATH="${QML_IMPORT_PATH-}"
+export PATCHWING_ORIG_XDG_DATA_DIRS="${XDG_DATA_DIRS-}"
+
+export LD_LIBRARY_PATH="${HERE}/usr/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
+export QT_PLUGIN_PATH="${HERE}/usr/plugins"
+export QML2_IMPORT_PATH="${HERE}/usr/qml"
+export XDG_DATA_DIRS="${HERE}/usr/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+
+exec "${HERE}/usr/bin/patchwing" "$@"

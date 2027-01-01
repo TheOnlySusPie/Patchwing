@@ -23,6 +23,9 @@ void ConfigManager::loadUiPrefs()
     QSettings settings(QStringLiteral("Patchwing"), QStringLiteral("Patchwing"));
     m_alwaysShowTerminal = settings.value(QStringLiteral("ui/alwaysShowTerminal"), false).toBool();
     m_showConfigsPage = settings.value(QStringLiteral("ui/showConfigsPage"), true).toBool();
+    m_trayEnabled = settings.value(QStringLiteral("ui/trayEnabled"), true).toBool();
+    m_closeToTray = settings.value(QStringLiteral("ui/closeToTray"), true).toBool();
+    m_trayCheckIntervalMinutes = qMax(0, settings.value(QStringLiteral("ui/trayCheckIntervalMinutes"), 60).toInt());
     m_savedAppearanceMode = settings.value(QStringLiteral("ui/appearanceMode"), QStringLiteral("system")).toString();
 }
 
@@ -382,6 +385,31 @@ void ConfigManager::setShowConfigsPage(bool value)
     if (m_showConfigsPage == value) return;
     m_showConfigsPage = value;
     QSettings(QStringLiteral("Patchwing"), QStringLiteral("Patchwing")).setValue(QStringLiteral("ui/showConfigsPage"), value);
+    emit uiPrefChanged();
+}
+
+void ConfigManager::setTrayEnabled(bool value)
+{
+    if (m_trayEnabled == value) return;
+    m_trayEnabled = value;
+    QSettings(QStringLiteral("Patchwing"), QStringLiteral("Patchwing")).setValue(QStringLiteral("ui/trayEnabled"), value);
+    emit uiPrefChanged();
+}
+
+void ConfigManager::setCloseToTray(bool value)
+{
+    if (m_closeToTray == value) return;
+    m_closeToTray = value;
+    QSettings(QStringLiteral("Patchwing"), QStringLiteral("Patchwing")).setValue(QStringLiteral("ui/closeToTray"), value);
+    emit uiPrefChanged();
+}
+
+void ConfigManager::setTrayCheckIntervalMinutes(int minutes)
+{
+    const int clamped = qBound(0, minutes, 1440);
+    if (m_trayCheckIntervalMinutes == clamped) return;
+    m_trayCheckIntervalMinutes = clamped;
+    QSettings(QStringLiteral("Patchwing"), QStringLiteral("Patchwing")).setValue(QStringLiteral("ui/trayCheckIntervalMinutes"), clamped);
     emit uiPrefChanged();
 }
 

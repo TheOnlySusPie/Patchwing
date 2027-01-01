@@ -20,6 +20,20 @@ ApplicationWindow {
     readonly property bool isJobView: currentPage === 7
     readonly property bool showSearchBar: currentPage === 0 || currentPage === 1
 
+    onClosing: function(close) {
+        if (ptyRunner.running) {
+            close.accepted = false
+            win.currentPage = 7
+            return
+        }
+        if (!systemTray.forceQuit && systemTray.available && configManager.trayEnabled && configManager.closeToTray) {
+            close.accepted = false
+            win.hide()
+        } else {
+            systemTray.quitApplication()
+        }
+    }
+
     Connections {
         target: ptyRunner
         function onStateChanged() {
@@ -160,7 +174,7 @@ ApplicationWindow {
 
                     Text {
                         Layout.leftMargin: 14
-                        text: "Version 0.1.0"
+                        text: "Version 0.1.1"
                         font.pixelSize: 12
                         font.weight: Font.Medium
                         color: Theme.textTertiary
@@ -299,5 +313,24 @@ ApplicationWindow {
                 }
             }
         }
+    }
+
+    PackageDetailModal {
+        onOpenPkgbuildRequested: function(pkgName) {
+            detailPkgbuildModal.packages = [pkgName]
+            detailPkgbuildModal.activeIndex = 0
+            detailPkgbuildModal.viewMode = "pkgbuild"
+            detailPkgbuildModal.declineLabel = "Close"
+            detailPkgbuildModal.content = ptyRunner.readPkgbuild(pkgName)
+            detailPkgbuildModal.diffContent = ptyRunner.readPkgbuildDiff(pkgName)
+            detailPkgbuildModal.open = true
+        }
+    }
+
+    PkgbuildModal {
+        id: detailPkgbuildModal
+        onContinueBuild: detailPkgbuildModal.open = false
+        onDeclinePackage: detailPkgbuildModal.open = false
+        onAbortUpdate: detailPkgbuildModal.open = false
     }
 }

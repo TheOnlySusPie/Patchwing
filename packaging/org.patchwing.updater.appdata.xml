@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.patchwing.updater</id>
+  <name>Patchwing</name>
+  <summary>Guided visual system updater for Arch-based Linux and CachyOS</summary>
+  <metadata_license>FSFAP</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <developer id="io.github.theonlysuspie">
+    <name>TheOnlySusPie</name>
+  </developer>
+  <description>
+    <p>
+      Patchwing turns interactive terminal update and maintenance workflows
+      (such as cachy-update and arch-update) into a calm, guided desktop
+      experience while preserving full transparency through a collapsible
+      terminal drawer and an in-app PKGBUILD viewer.
+    </p>
+    <p>
+      Patchwing is an independent community project and is not affiliated with,
+      endorsed by, or an official product of CachyOS.
+    </p>
+  </description>
+  <launchable type="desktop-id">org.patchwing.updater.desktop</launchable>
+  <url type="homepage">https://github.com/TheOnlySusPie/Patchwing</url>
+  <url type="bugtracker">https://github.com/TheOnlySusPie/Patchwing/issues</url>
+  <categories>
+    <category>System</category>
+  </categories>
+  <provides>
+    <binary>patchwing</binary>
+  </provides>
+  <content_rating type="oars-1.1" />
+  <releases>
+    <release version="0.1.1" date="2027-01-01">
+      <description>
+        <p>Adds a package details and release notes modal (libalpm metadata, AUR RPC, Flatpak info, GitHub Releases, GitLab Releases, and Arch packaging commit fallback with Markdown rendering), a dynamic multi-size system tray icon with update/attention badges, desktop notifications, and background update checks, plus slim non-overlapping scrollbars across all pages, modals, and terminal views.</p>
+      </description>
+    </release>
+    <release version="0.1.0" date="2026-12-31">
+      <description>
+        <p>Initial release with OS/KDE dynamic theming, update discovery, interactive PTY upgrades, PKGBUILD modal viewer, cleanup, config review, service restart scanning, and arch-update.conf editing.</p>
+      </description>
+    </release>
+  </releases>
+</component>

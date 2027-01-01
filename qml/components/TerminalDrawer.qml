@@ -160,13 +160,19 @@ Rectangle {
                 id: logScroll
                 anchors.fill: parent
                 anchors.leftMargin: 14
-                anchors.rightMargin: 14
+                anchors.rightMargin: 4
                 anchors.topMargin: 12
                 anchors.bottomMargin: 12
+                rightPadding: 14
                 clip: true
                 contentWidth: availableWidth
 
-                ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
+                ScrollBar.vertical: SlimScrollBar {
+                    parent: logScroll
+                    x: logScroll.width - width
+                    y: logScroll.topPadding
+                    height: logScroll.availableHeight
+                }
 
                 TextArea {
                     id: logArea

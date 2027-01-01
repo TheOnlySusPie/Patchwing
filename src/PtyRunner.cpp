@@ -2,6 +2,7 @@
 #include "PtyRunner.h"
 
 #include "ConfigManager.h"
+#include "HostEnv.h"
 
 #include <QDir>
 #include <QFile>
@@ -425,6 +426,7 @@ void PtyRunner::launchNextCommand()
         if (slaveFd > STDERR_FILENO) {
             ::close(slaveFd);
         }
+        HostEnv::applyInChildProcess();
         ::setenv("TERM", "xterm-256color", 1);
         ::setenv("LANG", "C.UTF-8", 1);
         ::setenv("LC_ALL", "C.UTF-8", 1);
@@ -982,6 +984,7 @@ QString PtyRunner::readPkgbuildDiff(const QString &packageName) const
     }
 
     QProcess proc;
+    HostEnv::applyToProcess(proc);
     proc.start(git, {QStringLiteral("-C"), dir, QStringLiteral("show"), QStringLiteral("--no-color"),
                      QStringLiteral("--stat"), QStringLiteral("-p"), QStringLiteral("HEAD")});
     if (!proc.waitForFinished(2000) || proc.exitCode() != 0) {

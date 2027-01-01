@@ -153,12 +153,22 @@ Item {
                 clip: true
 
                 ScrollView {
+                    id: pkgbuildScroll
                     anchors.fill: parent
-                    anchors.margins: 14
+                    anchors.leftMargin: 14
+                    anchors.rightMargin: 4
+                    anchors.topMargin: 14
+                    anchors.bottomMargin: 14
+                    rightPadding: 14
                     clip: true
                     contentWidth: availableWidth
 
-                    ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
+                    ScrollBar.vertical: SlimScrollBar {
+                        parent: pkgbuildScroll
+                        x: pkgbuildScroll.width - width
+                        y: pkgbuildScroll.topPadding
+                        height: pkgbuildScroll.availableHeight
+                    }
 
                     TextArea {
                         readOnly: true

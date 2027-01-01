@@ -26,13 +26,22 @@ Item {
     }
 
     ScrollView {
+        id: updatingScroll
         anchors.fill: parent
+        anchors.rightMargin: -18
+        rightPadding: 18
         contentWidth: availableWidth
         clip: true
         ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
+        ScrollBar.vertical: SlimScrollBar {
+            parent: updatingScroll
+            x: updatingScroll.width - width
+            y: updatingScroll.topPadding
+            height: updatingScroll.availableHeight
+        }
 
         ColumnLayout {
-            width: parent.width
+            width: updatingScroll.availableWidth
             spacing: 18
 
             // Heading

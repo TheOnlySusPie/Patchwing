@@ -63,14 +63,23 @@ ColumnLayout {
     }
 
     ScrollView {
+        id: settingsScroll
         Layout.fillWidth: true
         Layout.fillHeight: true
+        Layout.rightMargin: -18
+        rightPadding: 18
         contentWidth: availableWidth
         clip: true
         ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
+        ScrollBar.vertical: SlimScrollBar {
+            parent: settingsScroll
+            x: settingsScroll.width - width
+            y: settingsScroll.topPadding
+            height: settingsScroll.availableHeight
+        }
 
         ColumnLayout {
-            width: parent.width
+            width: settingsScroll.availableWidth
             spacing: 16
 
             // TAB 0 — General
@@ -311,6 +320,37 @@ ColumnLayout {
                         width: parent.width
                         spacing: 0
 
+                        SettingsRow {
+                            title: "Show tray icon"
+                            description: systemTray.available
+                                ? "Display Patchwing status icon in your panel (updates, important, reboot)"
+                                : "No system tray detected in this desktop session"
+                            ToggleSwitch {
+                                checked: configManager.trayEnabled
+                                enabled: systemTray.available
+                                onToggled: function(v) { configManager.trayEnabled = v }
+                            }
+                        }
+                        SettingsRow {
+                            title: "Keep running in tray when closed"
+                            description: "Hide the window to the panel instead of quitting"
+                            ToggleSwitch {
+                                checked: configManager.closeToTray
+                                enabled: systemTray.available && configManager.trayEnabled
+                                onToggled: function(v) { configManager.closeToTray = v }
+                            }
+                        }
+                        SettingsRow {
+                            title: "Background check interval"
+                            description: "Minutes between automatic tray update checks (0 disables)"
+                            StepperControl {
+                                value: configManager.trayCheckIntervalMinutes
+                                suffix: "min"
+                                minValue: 0
+                                maxValue: 1440
+                                onValueEdited: function(v) { configManager.trayCheckIntervalMinutes = v }
+                            }
+                        }
                         SettingsRow {
                             title: "Desktop notifications"
                             description: "Maps to NoNotification"

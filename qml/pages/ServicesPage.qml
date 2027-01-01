@@ -4,7 +4,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import Patchwing
 
-ScrollView {
+Item {
     id: root
 
     signal navigate(int pageIndex)
@@ -72,13 +72,24 @@ ScrollView {
     }
     Component.onCompleted: syncServicesSelection()
 
-    contentWidth: availableWidth
-    clip: true
-    ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
+    ScrollView {
+        id: scrollView
+        anchors.fill: parent
+        anchors.rightMargin: -18
+        rightPadding: 18
+        contentWidth: availableWidth
+        clip: true
+        ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
+        ScrollBar.vertical: SlimScrollBar {
+            parent: scrollView
+            x: scrollView.width - width
+            y: scrollView.topPadding
+            height: scrollView.availableHeight
+        }
 
-    ColumnLayout {
-        width: root.availableWidth
-        spacing: 18
+        ColumnLayout {
+            width: scrollView.availableWidth
+            spacing: 18
 
         ColumnLayout {
             Layout.fillWidth: true
@@ -422,5 +433,6 @@ ScrollView {
                 onClicked: root.navigate(0)
             }
         }
+    }
     }
 }
