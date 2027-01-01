@@ -14,6 +14,7 @@ Patchwing brings terminal-based update and maintenance workflows into a calm, de
 
 ## Table of Contents
 
+- [Screenshots](#screenshots)
 - [Features](#features)
 - [Requirements](#requirements)
 - [Download and Install](#download-and-install)
@@ -26,6 +27,35 @@ Patchwing brings terminal-based update and maintenance workflows into a calm, de
 - [Acknowledgements](#acknowledgements)
 - [Contributing](#contributing)
 - [License](#license)
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/screenshots/overview.png" alt="Patchwing Overview page" /><br />
+      <sub><strong>Overview</strong> — status banner, important updates, and system health</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/screenshots/updates.png" alt="Patchwing Updates page" /><br />
+      <sub><strong>Review updates</strong> — source filters, version transitions, and download sizes</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/screenshots/package-details.png" alt="Patchwing Package Details modal" /><br />
+      <sub><strong>Package details &amp; release notes</strong> — metadata, dependencies, and changelog bullets</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/screenshots/updating.png" alt="Patchwing Updating page with terminal drawer" /><br />
+      <sub><strong>Guided upgrade</strong> — progress steps, live terminal drawer, and PKGBUILD review prompt</sub>
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <sub><em>Rendered directly from Patchwing's Qt 6 / QML UI (Dark theme) with representative sample package data. Patchwing adapts automatically to your OS / KDE Plasma color scheme.</em></sub>
+</p>
 
 ## Features
 
@@ -225,7 +255,7 @@ Patchwing uses the existing `arch-update.conf` format where possible and saves s
 ## Project Structure
 
 ```text
-assets/          SVG assets and application icons
+assets/          SVG assets, application icons, and README screenshots
 packaging/       Desktop entry, AppStream metadata, PNG icon, AppRun, and AppImage build script
 qml/             Qt Quick / QML interface and page components
 src/             C++ services, process handling, configuration, host environment handling, and theme logic
